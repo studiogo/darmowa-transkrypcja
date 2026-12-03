@@ -1,7 +1,7 @@
 name: testy
 
 # Sprawdza skrypt bez sieci i bez konta Cloudflare: format napisów, odczyt danych
-# dostępu i podpowiedź przy ich braku. Na Linuksie i Windowsie, bo z obu korzystają użytkownicy.
+# dostępu i podpowiedź przy ich braku. Linux (jak Mac) i Windows; maszyny macOS na GitHubie stały w kolejce i były anulowane.
 on:
   push:
     branches: [main]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
