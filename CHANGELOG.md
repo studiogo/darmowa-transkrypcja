@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.0.1 (2026-12-03)
+
+- Windows: polskie znaki nie wywracają już skryptu, gdy agent przechwytuje jego wyjście,
+  a pliki `.txt`, `.srt` i `.slowa.json` zapisują się zawsze w UTF-8
+
 ## 1.0.0 (2026-12-03)
 
 - Pierwsze wydanie: transkrypcja nagrań audio i wideo przez Cloudflare Workers AI

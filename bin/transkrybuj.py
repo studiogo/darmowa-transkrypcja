@@ -22,7 +22,7 @@ def dane_dostepu(plik_env):
     """Konto i token: najpierw zmienne środowiska, potem plik .env."""
     konto, token = os.environ.get('CF_ACCOUNT_ID'), os.environ.get('CF_TOKEN')
     if (not konto or not token) and plik_env and os.path.exists(plik_env):
-        for linia in open(plik_env):
+        for linia in open(plik_env, encoding='utf-8'):
             k, _, v = linia.strip().partition('=')
             if k == 'CF_ACCOUNT_ID' and not konto:
                 konto = v.strip().strip('"\'')
@@ -63,7 +63,7 @@ def konfiguruj(plik_env, konto='', token=''):
     if not ok:
         sys.exit(f'Cloudflare nie przyjął tych danych: {blad}\nSprawdź, czy Account ID i token są z tego samego konta.')
     os.makedirs(os.path.dirname(plik_env), exist_ok=True)
-    with open(plik_env, 'w') as f:
+    with open(plik_env, 'w', encoding='utf-8') as f:
         f.write(f'CF_ACCOUNT_ID={konto}\nCF_TOKEN={token}\n')
     os.chmod(plik_env, 0o600)
     print(f'Gotowe: dane zapisane w {plik_env}, próba z Cloudflare przeszła.')
@@ -123,6 +123,8 @@ def czas_srt(s):
 
 
 def main():
+    for strumien in (sys.stdout, sys.stderr):  # Windows: polskie znaki w przekierowanym wyjściu
+        strumien.reconfigure(encoding='utf-8', errors='replace')
     ap = argparse.ArgumentParser(description='Darmowa transkrypcja przez Cloudflare Workers AI')
     ap.add_argument('plik', nargs='?')
     ap.add_argument('--konfiguruj', action='store_true', help='zapisz Account ID i token (pyta, sprawdza próbą)')
@@ -162,11 +164,11 @@ def main():
                     slowa.append({'word': w['word'].strip(), 'start': round(w['start'] + przes, 3),
                                   'end': round(w['end'] + przes, 3)})
     tekst = ' '.join(s['text'] for s in segmenty).strip()
-    open(os.path.join(folder, baza + '.txt'), 'w').write(tekst + '\n')
-    with open(os.path.join(folder, baza + '.srt'), 'w') as f:
+    open(os.path.join(folder, baza + '.txt'), 'w', encoding='utf-8').write(tekst + '\n')
+    with open(os.path.join(folder, baza + '.srt'), 'w', encoding='utf-8') as f:
         for n, s in enumerate(segmenty, 1):
             f.write(f"{n}\n{czas_srt(s['start'])} --> {czas_srt(s['end'])}\n{s['text']}\n\n")
-    json.dump({'segments': segmenty, 'words': slowa}, open(os.path.join(folder, baza + '.slowa.json'), 'w'),
+    json.dump({'segments': segmenty, 'words': slowa}, open(os.path.join(folder, baza + '.slowa.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     minuty = dl / 60
     print(f'gotowe: {folder}/{baza}.txt|.srt|.slowa.json — {minuty:.1f} min nagrania, '
