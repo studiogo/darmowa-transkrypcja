@@ -1,0 +1,25 @@
+name: testy
+
+# Sprawdza skrypt bez sieci i bez konta Cloudflare: format napisów, odczyt danych
+# dostępu i podpowiedź przy ich braku. Na Linuksie i Windowsie, bo z obu korzystają użytkownicy.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Testy
+        run: |
+          python -m pip install pytest
+          python -m pytest test/ -q

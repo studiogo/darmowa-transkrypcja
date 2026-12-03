@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+*.env
+.venv/
+venv/
+# wyniki transkrypcji z prób
+*.srt
+*.slowa.json
+nagrania/

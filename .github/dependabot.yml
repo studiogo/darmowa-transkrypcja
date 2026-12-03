@@ -1,0 +1,9 @@
+# Pilnuje, zeby akcje GitHuba nie zostaly w tyle. Skrypt nie ma bibliotek do aktualizacji.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "akcje"
